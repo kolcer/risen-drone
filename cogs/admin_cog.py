@@ -197,7 +197,7 @@ class AdminCog(commands.Cog):
             raise
 
     @discord.app_commands.command(name="purge", description="Purge a role.")
-    async def purge(self, interaction: discord.Interaction, user: discord.Member, role: str):
+    async def purge(self, interaction: discord.Interaction, role: str):
         stopMsg = command_check(interaction, True)
         if stopMsg:
             await INTERACTION(interaction, stopMsg, True)
