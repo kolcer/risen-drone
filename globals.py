@@ -138,6 +138,11 @@ RANDOM_BLACKLIST = [
     "janitor",
 ]
 
+LINK_BLACKLIST = [
+    682399732638810179, # Spuddy
+    898870303680241674  # Escalator Fan
+]
+
 LIMITED_USE_RIGS = [
     "joker",   
     "thief",

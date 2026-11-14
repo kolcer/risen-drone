@@ -6,7 +6,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
-from globals import FIX_BOT, EXTRA_ROLES, ACTIVE_RIGS, DETAILED_RIGS, MORPHABLE_ROLES, PRAISES, RIG_COOLDOWNS, BUTTONS, TIPS_KEYS, getScoldDictionary, getPraiseDictionary
+from globals import FIX_BOT, EXTRA_ROLES, ACTIVE_RIGS, DETAILED_RIGS, LINK_BLACKLIST, MORPHABLE_ROLES, PRAISES, RIG_COOLDOWNS, BUTTONS, TIPS_KEYS, getScoldDictionary, getPraiseDictionary
 from utility import print_entries, command_check
 from rated import DEFER, FOLLOWUP, INTERACTION, SEND, SEND_DM
 from quiz import FORCE_CLOSE_EVENT
@@ -201,7 +201,10 @@ class MiscCog(commands.Cog):
             return
 
         usr = interaction.user
-        ch = interaction.channel
+
+        if usr.id in LINK_BLACKLIST:
+            await INTERACTION(interaction, "You are not allowed to link your account.", False)
+            return
 
         await DEFER(interaction)
 
