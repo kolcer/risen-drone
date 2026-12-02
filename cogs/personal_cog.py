@@ -92,21 +92,22 @@ class PersonalCog(commands.Cog):
         view.data[0] = user_climbs
         view.footers[0] = f"{total_climbs} climbs in total!" if total_climbs > 0 else "Type '/link' to start tracking!"
 
-        # Pages 2-4: Towers
-        build_tower_page(user_stats, "classic", 1, view)
-        build_tower_page(user_stats, "pro", 2, view)
-        build_tower_page(user_stats, "infinite", 3, view)
+        # Pages 2-5: Towers
+        build_tower_page(user_stats, "basic", 1, view)
+        build_tower_page(user_stats, "classic", 2, view)
+        build_tower_page(user_stats, "pro", 3, view)
+        build_tower_page(user_stats, "infinite", 4, view)
 
-        # Page 5 & 6: Roles
-        build_role_page(view, target, 4)
+        # Page 6 & 7: Roles
+        build_role_page(view, target, 5)
 
-        # Page 7: Misc Stats
+        # Page 8: Misc Stats
         messages = MSG_SENT.get(target.id, "0")
         lastrig = LAST_RIG.get(target.id, "None")
-        view.data[6] = f"**Latest messages sent:** {messages}\n**Last rig cast:** {str(lastrig).capitalize()}"
+        view.data[7] = f"**Latest messages sent:** {messages}\n**Last rig cast:** {str(lastrig).capitalize()}"
         
         rig_key = str(lastrig).lower().replace(" rig", "")
-        view.footers[6] = RIGS_DESCRIPTION.get(rig_key, "No rig data found.")
+        view.footers[7] = RIGS_DESCRIPTION.get(rig_key, "No rig data found.")
 
         view.message = await FOLLOWUP(None, interaction, False, view)
         await view.update_message()

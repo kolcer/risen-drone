@@ -11,11 +11,12 @@ class ShowProfile(discord.ui.View):
     def __init__(self, *, timeout=180):
         super().__init__(timeout=timeout)
         self.cp = 0
-        self.data = ["", "", "", "", "", "", ""]
-        self.footers = ["", "", "", "", "", "", ""]
+        self.data = ["", "", "", "", "", "", "", ""]
+        self.footers = ["", "", "", "", "", "", "", ""]
 
         self.titles = [
             "{user}'s total climbs",
+            "{user}'s best times in Basic Tower",
             "{user}'s best times in Classic Tower",
             "{user}'s best times in Pro Tower",
             "{user}'s best times in Infinite Tower",
@@ -26,6 +27,7 @@ class ShowProfile(discord.ui.View):
 
         self.sidecolor = [
             "cf600c",
+            "19c448",
             "19c448",
             "688bd4",
             "a449be",
@@ -82,7 +84,7 @@ class ShowProfile(discord.ui.View):
             self.first_page_button.style = discord.ButtonStyle.green
             self.prev_button.style = discord.ButtonStyle.primary
 
-        if self.cp == 6:
+        if self.cp == 7:
             self.next_button.disabled = True
             self.last_page_button.disabled = True
             self.last_page_button.style = discord.ButtonStyle.gray
@@ -124,7 +126,7 @@ class ShowProfile(discord.ui.View):
     async def last_page_button(self, interaction:discord.Interaction, button: discord.ui.Button):
         await self.check_requester(interaction)
         await DEFER(interaction)
-        self.cp = 6
+        self.cp = 7
         await self.update_message()
 
 class ShowEggs(discord.ui.View):
